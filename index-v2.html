@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elías Carrasco Aguayo - Desarrollador Full Stack Laravel / DevOps</title>
+    <title data-i18n="meta.title">Elías Carrasco Aguayo - Full Stack Laravel Developer / DevOps</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <meta name="description" content="Full Stack Developer especializado en Laravel, PHP y MySQL. Desarrollo aplicaciones web robustas, automatización de procesos y consultoría técnica desde La Coruña, España.">
-    <meta name="keywords" content="desarrollador full stack, Laravel, PHP, MySQL, desarrollo web, La Coruña, España, programador, VPS, automatización">
+    <meta name="description" data-i18n-content="meta.description" content="Full Stack Developer specialized in Laravel, PHP and MySQL. I build robust web applications, process automation and technical consulting from A Coruña, Spain.">
+    <meta name="keywords" data-i18n-content="meta.keywords" content="full stack developer, Laravel, PHP, MySQL, web development, DevOps, A Coruña, Spain, programmer, VPS, automation">
     <meta name="author" content="Elías Carrasco Aguayo">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://eliascarrasco.dev/">
-    <meta property="og:title" content="Elías Carrasco Aguayo - Desarrollador Full Stack Laravel / DevOps">
-    <meta property="og:description" content="Full Stack Developer especializado en Laravel, PHP y MySQL. Desarrollo aplicaciones web robustas y automatización de procesos.">
-    <meta property="og:image" content="https://eliascarrasco.dev/assets/og-image.jpg">
+    <meta property="og:url" content="https://eliascarrascodev.com/">
+    <meta property="og:title" data-i18n-content="meta.title" content="Elías Carrasco Aguayo - Full Stack Laravel Developer / DevOps">
+    <meta property="og:description" data-i18n-content="meta.og_description" content="Full Stack Developer specialized in Laravel, PHP and MySQL. Robust web applications and process automation.">
+    <meta property="og:image" content="https://eliascarrascodev.com/assets/imagenes/yo.jpeg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://eliascarrasco.dev/">
-    <meta property="twitter:title" content="Elías Carrasco Aguayo - Desarrollador Full Stack Laravel / DevOps">
-    <meta property="twitter:description" content="Full Stack Developer especializado en Laravel, PHP y MySQL.">
-    <meta property="twitter:image" content="https://eliascarrasco.dev/assets/og-image.jpg">
+    <meta property="twitter:url" content="https://eliascarrascodev.com/">
+    <meta property="twitter:title" data-i18n-content="meta.title" content="Elías Carrasco Aguayo - Full Stack Laravel Developer / DevOps">
+    <meta property="twitter:description" data-i18n-content="meta.tw_description" content="Full Stack Developer specialized in Laravel, PHP and MySQL.">
+    <meta property="twitter:image" content="https://eliascarrascodev.com/assets/imagenes/yo.jpeg">
 
     <!-- Preconnect para acelerar carga de CDN -->
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
@@ -328,32 +328,41 @@
             <div class="flex justify-between items-center">
                 <div class="text-2xl font-bold text-neon neon-text">{'-'}</div>
 
+                <div class="flex items-center gap-4 md:gap-8">
                 <!-- Menú Desktop -->
                 <div class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon">Inicio</a>
-                    <a href="#sobre-mi" class="hover:text-cyan transition-all duration-300 border-b-2 border-transparent hover:border-cyan">SobreMi</a>
-                    <a href="#servicios" class="hover:text-magenta transition-all duration-300 border-b-2 border-transparent hover:border-magenta">Servicios</a>
-                    <a href="#proyectos" class="hover:text-yellow transition-all duration-300 border-b-2 border-transparent hover:border-yellow">Proyectos</a>
-                    <a href="#contacto" class="hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon">Contacto</a>
+                    <a href="#inicio" class="hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon" data-i18n="nav.home">Home</a>
+                    <a href="#sobre-mi" class="hover:text-cyan transition-all duration-300 border-b-2 border-transparent hover:border-cyan" data-i18n="nav.about">AboutMe</a>
+                    <a href="#servicios" class="hover:text-magenta transition-all duration-300 border-b-2 border-transparent hover:border-magenta" data-i18n="nav.services">Services</a>
+                    <a href="#proyectos" class="hover:text-yellow transition-all duration-300 border-b-2 border-transparent hover:border-yellow" data-i18n="nav.projects">Projects</a>
+                    <a href="#contacto" class="hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon" data-i18n="nav.contact">Contact</a>
+                </div>
+
+                <!-- Selector de idioma -->
+                <div class="flex items-center font-mono text-xs border border-neon/40 px-2 py-1" role="group" data-i18n-aria-label="nav.lang_aria" aria-label="Language">
+                    <button type="button" data-lang="en" class="lang-btn px-1 text-gray-500 hover:text-white transition-colors">EN</button>
+                    <span class="text-gray-600 px-1" aria-hidden="true">|</span>
+                    <button type="button" data-lang="es" class="lang-btn px-1 text-gray-500 hover:text-white transition-colors">ES</button>
                 </div>
 
                 <!-- Botón Menú Móvil -->
-                <button id="mobile-menu-btn" class="md:hidden text-neon focus:outline-none z-50" aria-label="Abrir menú">
+                <button id="mobile-menu-btn" class="md:hidden text-neon focus:outline-none z-50" data-i18n-aria-label="nav.menu_aria" aria-label="Open menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
+                </div>
             </div>
 
             <!-- Menú Móvil -->
             <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-md border-b-2 border-neon/30">
                 <div class="flex flex-col space-y-4 px-4 py-6">
-                    <a href="#inicio" class="mobile-menu-link hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon py-2">Inicio</a>
-                    <a href="#sobre-mi" class="mobile-menu-link hover:text-cyan transition-all duration-300 border-b-2 border-transparent hover:border-cyan py-2">SobreMi</a>
-                    <a href="#servicios" class="mobile-menu-link hover:text-magenta transition-all duration-300 border-b-2 border-transparent hover:border-magenta py-2">Servicios</a>
-                    <a href="#proyectos" class="mobile-menu-link hover:text-yellow transition-all duration-300 border-b-2 border-transparent hover:border-yellow py-2">Proyectos</a>
-                    <a href="#contacto" class="mobile-menu-link hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon py-2">Contacto</a>
+                    <a href="#inicio" class="mobile-menu-link hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon py-2" data-i18n="nav.home">Home</a>
+                    <a href="#sobre-mi" class="mobile-menu-link hover:text-cyan transition-all duration-300 border-b-2 border-transparent hover:border-cyan py-2" data-i18n="nav.about">AboutMe</a>
+                    <a href="#servicios" class="mobile-menu-link hover:text-magenta transition-all duration-300 border-b-2 border-transparent hover:border-magenta py-2" data-i18n="nav.services">Services</a>
+                    <a href="#proyectos" class="mobile-menu-link hover:text-yellow transition-all duration-300 border-b-2 border-transparent hover:border-yellow py-2" data-i18n="nav.projects">Projects</a>
+                    <a href="#contacto" class="mobile-menu-link hover:text-neon transition-all duration-300 border-b-2 border-transparent hover:border-neon py-2" data-i18n="nav.contact">Contact</a>
                 </div>
             </div>
         </div>
@@ -368,8 +377,8 @@
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-16 items-center justify-between">
                 <!-- Contenido texto -->
                 <div class="flex-1 md:order-1 w-full">
-                    <div class="mb-4 md:mb-6 font-mono text-sm md:text-base text-gray-500">
-                        <span class="text-neon">const</span> desarrollador = {'{'}
+                    <div class="mb-4 md:mb-6 font-mono text-sm md:text-base text-gray-500" data-i18n="hero.const">
+                        <span class="text-neon">const</span> developer = {'{'}
                     </div>
 
                     <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 ml-4 md:ml-8">
@@ -378,13 +387,13 @@
 
                 <div class="ml-4 md:ml-8 mb-6">
                     <p class="font-mono text-sm sm:text-base md:text-xl mb-2 break-words">
-                        <span class="text-gray-500">role:</span> <span class="text-cyan">"Desarrollador Full Stack Laravel / DevOps"</span>,
+                        <span class="text-gray-500">role:</span> <span class="text-cyan" data-i18n="hero.role">"Full Stack Laravel Developer / DevOps"</span>,
                     </p>
                     <p class="font-mono text-sm sm:text-base md:text-xl mb-2">
                         <span class="text-gray-500">stack:</span> <span class="text-magenta">["Laravel", "Vue3", "MySQL", "Docker", "Linux"]</span>,
                     </p>
                     <p class="font-mono text-sm sm:text-base md:text-xl mb-2">
-                        <span class="text-gray-500">location:</span> <span class="text-yellow">"La Coruña, España"</span>,
+                        <span class="text-gray-500">location:</span> <span class="text-yellow" data-i18n="hero.location">"A Coruña, Spain"</span>,
                     </p>
                    
                 </div>
@@ -393,11 +402,11 @@
 
                 <div class="flex flex-wrap gap-3 md:gap-4 ml-4 md:ml-8">
                     <a href="#proyectos" class="neon-btn px-6 md:px-8 py-2 md:py-3 font-mono text-sm md:text-base transition-all duration-300">
-                        <span>Ver_Proyectos()</span>
+                        <span data-i18n="hero.btn_projects">View_Projects()</span>
                         <i></i>
                     </a>
                     <a href="#contacto" class="border-2 border-cyan px-6 md:px-8 py-2 md:py-3 font-mono text-sm md:text-base hover:bg-cyan/10 transition-all duration-300">
-                        Contactar()
+                        <span data-i18n="hero.btn_contact">Contact()</span>
                     </a>
                 </div>
                 </div>
@@ -430,43 +439,43 @@
         <div class="container mx-auto px-4 md:px-6 relative z-10">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 md:mb-12 font-mono">
                 <span class="text-cyan">{'<'}</span>
-                <span class="text-white">SobreMí</span>
+                <span class="text-white" data-i18n="about.title">AboutMe</span>
                 <span class="text-cyan">{' />'}</span>
             </h2>
 
             <div class="grid md:grid-cols-2 gap-8 md:gap-12 max-w-6xl">
                 <div class="cyber-border p-6 md:p-8 bg-black/50">
-                    <div class="text-neon text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-6">// Lo que hago</div>
-                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base">
-                        Ayudo a empresas y equipos técnicos a <span class="text-neon font-bold">digitalizar y automatizar sus procesos internos</span>, integrando desarrollo y operación en una misma estrategia.
+                    <div class="text-neon text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-6" data-i18n="about.what_title">// What I do</div>
+                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base" data-i18n="about.p1">
+                        I help companies and technical teams <span class="text-neon font-bold">digitize and automate their internal processes</span>, bringing development and operations together under a single strategy.
                     </p>
-                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base">
-                        Desarrollo sistemas web en <span class="text-cyan font-bold">Laravel</span> con bases de datos <span class="text-cyan font-bold">MySQL/PostgreSQL</span>, desplegados en infraestructura <span class="text-cyan font-bold">VPS</span> segura y optimizada.
+                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base" data-i18n="about.p2">
+                        I build web systems with <span class="text-cyan font-bold">Laravel</span> and <span class="text-cyan font-bold">MySQL/PostgreSQL</span> databases, deployed on secure, optimized <span class="text-cyan font-bold">VPS</span> infrastructure.
                     </p>
-                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base">
-                        Mi experiencia en soporte IT, scripting y DevOps me permite crear soluciones que <span class="text-magenta font-bold">reducen errores humanos</span>, mejoran la trazabilidad y aumentan la productividad.
+                    <p class="text-gray-300 mb-4 leading-relaxed text-sm md:text-base" data-i18n="about.p3">
+                        My background in IT support, scripting and DevOps lets me build solutions that <span class="text-magenta font-bold">reduce human error</span>, improve traceability and boost productivity.
                     </p>
-                    <p class="text-gray-300 leading-relaxed text-sm md:text-base">
-                        Mi meta: <span class="text-yellow font-bold">que la tecnología trabaje por las personas, no al revés.</span>
+                    <p class="text-gray-300 leading-relaxed text-sm md:text-base" data-i18n="about.p4">
+                        My goal: <span class="text-yellow font-bold">technology should work for people, not the other way around.</span>
                     </p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 md:gap-6">
                     <div class="border-l-4 border-neon pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-neon mb-2">9+</div>
-                        <div class="text-gray-400 font-mono text-xs md:text-sm">proyectos activos</div>
+                        <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_projects">active projects</div>
                     </div>
                     <div class="border-l-4 border-cyan pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-cyan mb-2">6+</div>
-                        <div class="text-gray-400 font-mono text-xs md:text-sm">años experiencia</div>
+                        <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_years">years of experience</div>
                     </div>
                     <div class="border-l-4 border-magenta pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-magenta mb-2">10+</div>
-                        <div class="text-gray-400 font-mono text-xs md:text-sm">tecnologías</div>
+                        <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_tech">technologies</div>
                     </div>
                     <div class="border-l-4 border-yellow pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-yellow mb-2">100%</div>
-                        <div class="text-gray-400 font-mono text-xs md:text-sm">trabajo remoto</div>
+                        <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_remote">remote work</div>
                     </div>
                 </div>
             </div>
@@ -474,9 +483,9 @@
             <!-- Por Puro Gusto -->
             <div class="max-w-6xl mt-6">
                 <div class="cyber-border p-6 md:p-8 bg-black/50">
-                    <div class="text-neon text-2xl md:text-3xl lg:text-4xl mb-4">// Por Puro Gusto</div>
-                    <p class="text-gray-300 leading-relaxed text-sm md:text-base">
-                        La tecnología no es solo mi trabajo, es lo que hago cuando termino de trabajar. Tengo máquinas virtuales corriendo en casa donde instalo, rompo y aprendo. No porque toque, sino porque me apasiona.
+                    <div class="text-neon text-2xl md:text-3xl lg:text-4xl mb-4" data-i18n="about.fun_title">// Just For Fun</div>
+                    <p class="text-gray-300 leading-relaxed text-sm md:text-base" data-i18n="about.fun_p">
+                        Technology isn't just my job, it's what I do when I'm done working. I run virtual machines at home where I install things, break them and learn. Not because I have to, but because I love it.
                     </p>
                 </div>
             </div>
@@ -484,7 +493,7 @@
 
         <!-- Logos de Clientes - Banda Infinita (Ancho completo - Fuera del container) -->
         <div class="mt-16 pt-12 border-t border-gray-800 w-full">
-            <p class="text-center text-gray-400 font-mono text-lg mb-10 font-semibold">Han confiado en mí:</p>
+            <p class="text-center text-gray-400 font-mono text-lg mb-10 font-semibold" data-i18n="about.clients">They've trusted me:</p>
 
             <!-- Contenedor con overflow hidden - Ancho completo -->
             <div class="overflow-hidden relative w-full">
@@ -562,7 +571,7 @@
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 font-mono text-center">
                 <span class="text-yellow">{'<'}</span>
-                <span class="text-white">Servicios</span>
+                <span class="text-white" data-i18n="services.title">Services</span>
                 <span class="text-yellow">{' />'}</span>
             </h2>
 
@@ -575,9 +584,9 @@
                     <svg class="w-11 h-11 text-neon mb-5 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
                     </svg>
-                    <h3 class="text-2xl font-bold text-neon font-mono mb-3">Desarrollo Full Stack</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Diseño y construyo aplicaciones web completas: desde la arquitectura de base de datos hasta la interfaz de usuario. APIs REST, autenticación, paneles de administración, integraciones de pago — lo que necesite tu proyecto.
+                    <h3 class="text-2xl font-bold text-neon font-mono mb-3" data-i18n="services.fullstack_title">Full Stack Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="services.fullstack_p">
+                        I design and build complete web applications: from database architecture to the user interface. REST APIs, authentication, admin panels, payment integrations — whatever your project needs.
                     </p>
                     <div class="flex flex-wrap gap-2 font-mono text-xs">
                         <span class="border border-neon/30 px-2 py-1 text-neon/70">#Laravel</span>
@@ -595,8 +604,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
                     </svg>
                     <h3 class="text-2xl font-bold text-cyan font-mono mb-3">DevOps & CI/CD</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Configuro pipelines de despliegue continuo, servidores VPS seguros y entornos Docker reproducibles. El código que escribo llega a producción de forma automatizada, monitorizada y sin sorpresas.
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="services.devops_p">
+                        I set up continuous deployment pipelines, hardened VPS servers and reproducible Docker environments. The code I write reaches production automatically, monitored and with no surprises.
                     </p>
                     <div class="flex flex-wrap gap-2 font-mono text-xs">
                         <span class="border border-cyan/30 px-2 py-1 text-cyan/70">#Docker</span>
@@ -615,40 +624,40 @@
                     <svg class="w-7 h-7 text-magenta mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>
                     </svg>
-                    <h4 class="font-mono text-sm font-bold text-magenta mb-1">Automatización</h4>
-                    <p class="text-gray-500 text-xs">Scripts y workflows que eliminan trabajo repetitivo</p>
+                    <h4 class="font-mono text-sm font-bold text-magenta mb-1" data-i18n="services.auto_title">Automation</h4>
+                    <p class="text-gray-500 text-xs" data-i18n="services.auto_p">Scripts and workflows that eliminate repetitive work</p>
                 </div>
 
                 <div class="border border-gray-800 p-5 bg-black/60 hover:border-yellow/50 hover:bg-yellow/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-yellow mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
                     </svg>
-                    <h4 class="font-mono text-sm font-bold text-yellow mb-1">Bases de Datos</h4>
-                    <p class="text-gray-500 text-xs">Diseño, optimización y migraciones MySQL/PostgreSQL</p>
+                    <h4 class="font-mono text-sm font-bold text-yellow mb-1" data-i18n="services.db_title">Databases</h4>
+                    <p class="text-gray-500 text-xs" data-i18n="services.db_p">MySQL/PostgreSQL design, optimization and migrations</p>
                 </div>
 
                 <div class="border border-gray-800 p-5 bg-black/60 hover:border-neon/50 hover:bg-neon/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-neon mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/>
                     </svg>
-                    <h4 class="font-mono text-sm font-bold text-neon mb-1">Servidores VPS</h4>
-                    <p class="text-gray-500 text-xs">Configuración, hardening y mantenimiento de servidores</p>
+                    <h4 class="font-mono text-sm font-bold text-neon mb-1" data-i18n="services.vps_title">VPS Servers</h4>
+                    <p class="text-gray-500 text-xs" data-i18n="services.vps_p">Server setup, hardening and maintenance</p>
                 </div>
 
                 <div class="border border-gray-800 p-5 bg-black/60 hover:border-cyan/50 hover:bg-cyan/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-cyan mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
                     </svg>
-                    <h4 class="font-mono text-sm font-bold text-cyan mb-1">Consultoría</h4>
-                    <p class="text-gray-500 text-xs">Arquitectura de software y decisiones de stack técnico</p>
+                    <h4 class="font-mono text-sm font-bold text-cyan mb-1" data-i18n="services.consult_title">Consulting</h4>
+                    <p class="text-gray-500 text-xs" data-i18n="services.consult_p">Software architecture and tech stack decisions</p>
                 </div>
 
                 <div class="border border-gray-800 p-5 bg-black/60 hover:border-gray-500/50 hover:bg-white/5 transition-all duration-300 group col-span-2 md:col-span-1 lg:col-span-1">
                     <svg class="w-7 h-7 text-gray-400 mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
                     </svg>
-                    <h4 class="font-mono text-sm font-bold text-gray-400 mb-1">Soporte IT</h4>
-                    <p class="text-gray-500 text-xs">Resolución de problemas e infraestructura interna</p>
+                    <h4 class="font-mono text-sm font-bold text-gray-400 mb-1" data-i18n="services.it_title">IT Support</h4>
+                    <p class="text-gray-500 text-xs" data-i18n="services.it_p">Troubleshooting and internal infrastructure</p>
                 </div>
 
             </div>
@@ -920,13 +929,13 @@
                 <div class="cyber-border p-8 md:p-12 bg-transparent text-center">
                     <div class="text-4xl mb-6">💡</div>
                     <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 font-mono">
-                        <span class="text-yellow">¿Tienes una idea?</span>
+                        <span class="text-yellow" data-i18n="idea.title">Got an idea?</span>
                     </h2>
-                    <p class="text-gray-300 leading-relaxed text-sm md:text-lg mb-8 max-w-2xl mx-auto">
-                        Así nació RugbyKP — una idea que se convirtió en un SaaS real. Me motiva colaborar con personas que quieren construir algo desde cero. Estoy abierto a todo tipo de proyectos: aplicaciones mobile, juegos, plataformas SaaS, lo que sea. Si tienes una idea interesante y quieres hacerla realidad, hablemos — podemos construir algo juntos.
+                    <p class="text-gray-300 leading-relaxed text-sm md:text-lg mb-8 max-w-2xl mx-auto" data-i18n="idea.p">
+                        That's how RugbyKP was born — an idea that became a real SaaS. I love working with people who want to build something from scratch. I'm open to all kinds of projects: mobile apps, games, SaaS platforms, you name it. If you have an interesting idea and want to make it real, let's talk — we can build something together.
                     </p>
                     <a href="#contacto" class="neon-btn px-8 md:px-12 py-3 md:py-4 font-mono text-sm md:text-base inline-block">
-                        <span>Cuéntame_tu_idea()</span>
+                        <span data-i18n="idea.btn">Tell_me_your_idea()</span>
                         <i></i>
                     </a>
                 </div>
@@ -939,20 +948,20 @@
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 font-mono">
                 <span class="text-magenta">{'<'}</span>
-                <span class="text-white">Proyectos</span>
+                <span class="text-white" data-i18n="projects.title">Projects</span>
                 <span class="text-magenta">{' />'}</span>
             </h2>
 
             <!-- Filtros -->
             <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-8 md:mb-12">
                 <button data-filter="todos" class="filter-btn active border-2 border-neon px-4 md:px-6 py-2 font-mono text-xs md:text-sm bg-neon/20 text-neon hover:bg-neon/30 transition-all duration-300">
-                    [TODOS]
+                    <span data-i18n="projects.filter_all">[ALL]</span>
                 </button>
                 <button data-filter="sistemas" class="filter-btn border-2 border-cyan px-4 md:px-6 py-2 font-mono text-xs md:text-sm bg-black text-cyan hover:bg-cyan/20 transition-all duration-300">
-                    [SISTEMAS_WEB]
+                    <span data-i18n="projects.filter_systems">[WEB_SYSTEMS]</span>
                 </button>
                 <button data-filter="landing" class="filter-btn border-2 border-magenta px-4 md:px-6 py-2 font-mono text-xs md:text-sm bg-black text-magenta hover:bg-magenta/20 transition-all duration-300">
-                    [LANDING_PAGES]
+                    <span data-i18n="projects.filter_landing">[LANDING_PAGES]</span>
                 </button>
             </div>
 
@@ -971,11 +980,11 @@
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/rugbykp.png"  class="rugby-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" alt="RugbyKP">
-                            <img src="assets/paginas/ru.png"       class="rugby-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="RugbyKP vista">
+                            <img src="assets/paginas/ru.png"       class="rugby-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p1_alt2" alt="RugbyKP view">
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://rugbykp.com/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
                             <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" id="dots-rugby">
@@ -984,9 +993,9 @@
                             </div>
                         </div>
 
-                        <h3 class="text-xl font-bold mb-3 font-mono text-white">SaaS Análisis Deportivo</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            Plataforma multi-tenant SaaS para análisis de video en rugby. Backend Laravel + frontend Vue 3 / TypeScript. CI/CD automatizado, monitoreo en producción, streaming de video via CDN, autenticación 2FA y tests E2E automatizados.
+                        <h3 class="text-xl font-bold mb-3 font-mono text-white" data-i18n="projects.p1_title">Sports Analysis SaaS</h3>
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p1_p">
+                            Multi-tenant SaaS platform for rugby video analysis. Laravel backend + Vue 3 / TypeScript frontend. Automated CI/CD, production monitoring, video streaming via CDN, 2FA authentication and automated E2E tests.
                         </p>
                         <div class="flex flex-wrap gap-2 font-mono text-xs">
                             <span class="text-magenta">#Laravel</span>
@@ -1010,15 +1019,15 @@
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/llama.png"    class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" alt="La Llama Pizza">
-                            <img src="assets/paginas/menu.png"     class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Menú">
-                            <img src="assets/paginas/carrito.png"  class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Carrito">
-                            <img src="assets/paginas/pedido.png"   class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Pedido">
-                            <img src="assets/paginas/pay.png"      class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Pago Flow">
+                            <img src="assets/paginas/menu.png"     class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p2_alt_menu" alt="Menu">
+                            <img src="assets/paginas/carrito.png"  class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p2_alt_cart" alt="Cart">
+                            <img src="assets/paginas/pedido.png"   class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p2_alt_order" alt="Order">
+                            <img src="assets/paginas/pay.png"      class="llama-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p2_alt_pay" alt="Flow payment">
 
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://lallamapizza.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
 
@@ -1032,8 +1041,8 @@
                         </div>
 
                         <h3 class="text-xl font-bold mb-3 font-mono text-white">La Llama Pizza</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            E-commerce de pizzería artesanal con carrito, personalización de productos e integración de pago con Flow.
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p2_p">
+                            E-commerce for an artisan pizzeria with cart, product customization and Flow payment integration.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-cyan">#Laravel</span>
@@ -1049,11 +1058,11 @@
                     <div class="cyber-border p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-yellow">[03]</span>
-                            <span class="px-3 py-1 bg-yellow/20 text-yellow text-xs font-mono">🏛️ GOBIERNO</span>
+                            <span class="px-3 py-1 bg-yellow/20 text-yellow text-xs font-mono" data-i18n="projects.badge_gov">🏛️ GOVERNMENT</span>
                         </div>
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden">
-                            <img src="assets/paginas/libro.png"  class="libro-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" alt="Libro de Planos">
+                            <img src="assets/paginas/libro.png"  class="libro-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" data-i18n-alt="projects.p3_alt" alt="Plans registry">
                             <img src="assets/paginas/login.png"  class="libro-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Login">
                             <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" id="dots-libro">
                                 <span class="w-2 h-2 rounded-full bg-neon transition-all duration-300"></span>
@@ -1061,14 +1070,14 @@
                             </div>
                         </div>
 
-                        <h3 class="text-xl font-bold mb-3 font-mono text-white">Libro de Planos Catastrales</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            Sistema de gestión de planos catastrales para la SEREMI de Bienes Nacionales, Gobierno de Chile. Uso en red interna.
+                        <h3 class="text-xl font-bold mb-3 font-mono text-white" data-i18n="projects.p3_title">Cadastral Plans Registry</h3>
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p3_p">
+                            Cadastral plan management system for the SEREMI of National Assets, Government of Chile. Used on an internal network.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-yellow">#Laravel</span>
-                            <span class="text-neon">#Gobierno</span>
-                            <span class="text-cyan">#Catastro</span>
+                            <span class="text-neon" data-i18n="projects.p3_tag_gov">#Government</span>
+                            <span class="text-cyan" data-i18n="projects.p3_tag_cad">#Cadastre</span>
                         </div>
                     </div>
                 </div>
@@ -1079,26 +1088,26 @@
                     <div class="cyber-border p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-magenta">[04]</span>
-                            <span class="px-3 py-1 bg-magenta/20 text-magenta text-xs font-mono">🤖 IA</span>
+                            <span class="px-3 py-1 bg-magenta/20 text-magenta text-xs font-mono" data-i18n="projects.badge_ai">🤖 AI</span>
                         </div>
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden">
-                            <img src="assets/paginas/gesto.png"  class="ia-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" alt="Gestión correos">
-                            <img src="assets/paginas/pp.png"     class="ia-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Respuesta automática">
+                            <img src="assets/paginas/gesto.png"  class="ia-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" data-i18n-alt="projects.p4_alt1" alt="Email management">
+                            <img src="assets/paginas/pp.png"     class="ia-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p4_alt2" alt="Automatic reply">
                             <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" id="dots-ia">
                                 <span class="w-2 h-2 rounded-full bg-neon transition-all duration-300"></span>
                                 <span class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300"></span>
                             </div>
                         </div>
 
-                        <h3 class="text-xl font-bold mb-3 font-mono text-white">Respuesta Automática a Correos</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            Automatización de respuestas de correo con API de OpenAI. Clasifica, redacta y responde emails según contexto del negocio.
+                        <h3 class="text-xl font-bold mb-3 font-mono text-white" data-i18n="projects.p4_title">Automatic Email Replies</h3>
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p4_p">
+                            Email reply automation using the OpenAI API. It classifies, drafts and answers emails based on business context.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-magenta">#OpenAI</span>
                             <span class="text-cyan">#Laravel</span>
-                            <span class="text-neon">#Automatización</span>
+                            <span class="text-neon" data-i18n="projects.p4_tag_auto">#Automation</span>
                         </div>
                     </div>
                 </div>
@@ -1115,12 +1124,12 @@
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/los.png"                class="troncos-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" loading="lazy" alt="Los Troncos">
                             <img src="assets/paginas/admin%20panel.png"      class="troncos-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Admin panel">
-                            <img src="assets/paginas/calendar.png"           class="troncos-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" alt="Calendario">
+                            <img src="assets/paginas/calendar.png"           class="troncos-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"   loading="lazy" data-i18n-alt="projects.p5_alt_cal" alt="Calendar">
 
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://clublostroncos.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
 
@@ -1131,9 +1140,9 @@
                             </div>
                         </div>
 
-                        <h3 class="text-xl font-bold mb-3 font-mono text-white">Sitio Web Los Troncos Rugby Club</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            Sitio institucional con panel de administración, calendario de partidos y gestión de socios para club de rugby chileno.
+                        <h3 class="text-xl font-bold mb-3 font-mono text-white" data-i18n="projects.p5_title">Los Troncos Rugby Club Website</h3>
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p5_p">
+                            Institutional website with admin panel, match calendar and member management for a Chilean rugby club.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-neon">#Laravel</span>
@@ -1149,22 +1158,22 @@
                     <div class="cyber-border p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-neon">[06]</span>
-                            <span class="px-3 py-1 bg-neon/20 text-neon text-xs font-mono">🚀 SISTEMA</span>
+                            <span class="px-3 py-1 bg-neon/20 text-neon text-xs font-mono" data-i18n="projects.badge_system">🚀 SYSTEM</span>
                         </div>
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden">
-                            <video id="video-sistema-insumos" class="w-full h-full object-cover" controls preload="none" muted poster="assets/paginas/sis_millenium.png" aria-label="Demo del Sistema de Solicitud de Insumos">
+                            <video id="video-sistema-insumos" class="w-full h-full object-cover" controls preload="none" muted poster="assets/paginas/sis_millenium.png" data-i18n-aria-label="projects.p6_video_aria" aria-label="Supply Request System demo">
                                 <source src="assets/videos/sistema-insumos.mp4" type="video/mp4">
-                                Tu navegador no soporta el elemento de video.
+                                <span data-i18n="projects.video_fallback">Your browser does not support the video element.</span>
                             </video>
                             <audio id="audio-sistema-insumos" preload="none" style="display: none;">
                                 <source src="assets/videos/sistema-insumos.mp3" type="audio/mpeg">
                             </audio>
                         </div>
 
-                        <h3 class="text-xl font-bold mb-3 font-mono text-white">Sistema Solicitud Insumos</h3>
-                        <p class="text-gray-400 mb-4 text-sm">
-                            Sistema integral Laravel 12 + MySQL en VPS. Automatizó procesos ahorrando 15h semanales.
+                        <h3 class="text-xl font-bold mb-3 font-mono text-white" data-i18n="projects.p6_title">Supply Request System</h3>
+                        <p class="text-gray-400 mb-4 text-sm" data-i18n="projects.p6_p">
+                            End-to-end Laravel 12 + MySQL system on a VPS. Automated processes, saving 15 hours a week.
                         </p>
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex gap-2 font-mono text-xs">
@@ -1174,7 +1183,7 @@
                             </div>
                             <a href="https://millenium.cl/" target="_blank" rel="noopener noreferrer"
                                class="border-2 border-neon px-4 py-2 font-mono text-neon text-xs hover:bg-neon/20 transition-all">
-                                {'>'} VER_SITIO
+                                <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                             </a>
                         </div>
                     </div>
@@ -1194,7 +1203,7 @@
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/millenium.png"
 
-                                 alt="Millenium - Administración de Edificios"
+                                 data-i18n-alt="projects.l1_alt" alt="Millenium - Building Management"
                                  class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500"
                                  loading="lazy">
 
@@ -1202,14 +1211,14 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://millenium.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
 
                         <h3 class="text-lg font-bold mb-2 font-mono text-white">Millenium</h3>
-                        <p class="text-gray-400 mb-3 text-xs">
-                            Landing corporativa para administración de edificios y condominios con servicios integrales.
+                        <p class="text-gray-400 mb-3 text-xs" data-i18n="projects.l1_p">
+                            Corporate landing page for building and condominium management with full-service offerings.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-yellow">#HTML</span>
@@ -1230,21 +1239,21 @@
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/iaasam.png"
-                                 alt="IAASAM - Salud Mental"
+                                 data-i18n-alt="projects.l2_alt" alt="IAASAM - Mental Health"
                                  class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500"
                                  loading="lazy">
 
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://www.iaasam.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
 
                         <h3 class="text-lg font-bold mb-2 font-mono text-white">IAASAM</h3>
-                        <p class="text-gray-400 mb-3 text-xs">
-                            Landing profesional para instituto de salud mental con sistema de reservas online.
+                        <p class="text-gray-400 mb-3 text-xs" data-i18n="projects.l2_p">
+                            Professional landing page for a mental health institute with an online booking system.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-yellow">#HTML</span>
@@ -1265,21 +1274,21 @@
 
                         <div class="h-48 bg-gray-900 mb-4 relative overflow-hidden group/img">
                             <img src="assets/paginas/imadent.png"
-                                 alt="Imadent - Clínica Dental"
+                                 data-i18n-alt="projects.l3_alt" alt="Imadent - Dental Clinic"
                                  class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-500"
                                  loading="lazy">
 
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://imadent.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    {'>'} VER_SITIO
+                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
 
                         <h3 class="text-lg font-bold mb-2 font-mono text-white">Imadent</h3>
-                        <p class="text-gray-400 mb-3 text-xs">
-                            Landing moderna para clínica dental con información de servicios y contacto.
+                        <p class="text-gray-400 mb-3 text-xs" data-i18n="projects.l3_p">
+                            Modern landing page for a dental clinic with service information and contact details.
                         </p>
                         <div class="flex gap-2 font-mono text-xs">
                             <span class="text-yellow">#HTML</span>
@@ -1299,7 +1308,7 @@
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 md:mb-12 font-mono">
                 <span class="text-neon">{'<'}</span>
-                <span class="text-white">Contacto</span>
+                <span class="text-white" data-i18n="contact.title">Contact</span>
                 <span class="text-neon">{' />'}</span>
             </h2>
 
@@ -1309,8 +1318,8 @@
                         <div class="inline-block px-4 md:px-6 py-2 border-2 border-neon bg-neon/10 font-mono text-xs md:text-sm mb-4 md:mb-6">
                             <span class="text-neon">STATUS: AVAILABLE</span>
                         </div>
-                        <p class="text-base md:text-xl lg:text-2xl text-gray-300 font-mono px-4">
-                            La Coruña, España | Presencial • Híbrido • Remoto
+                        <p class="text-base md:text-xl lg:text-2xl text-gray-300 font-mono px-4" data-i18n="contact.location_line">
+                            A Coruña, Spain | On-site • Hybrid • Remote
                         </p>
                     </div>
 
@@ -1322,23 +1331,23 @@
 
                         <a href="https://www.linkedin.com/in/sergio-el%C3%ADas-carrasco-aguayo-6b16a233a/" target="_blank" rel="noopener noreferrer" class="border-2 border-magenta p-6 hover:bg-magenta/10 transition-all duration-300 group">
                             <div class="font-mono text-magenta mb-2 group-hover:text-white">{'>'} LINKEDIN</div>
-                            <div class="text-gray-400 text-sm">Ver perfil profesional</div>
+                            <div class="text-gray-400 text-sm" data-i18n="contact.linkedin">View professional profile</div>
                         </a>
 
                         <a href="https://github.com/scarrascodevolver" target="_blank" rel="noopener noreferrer" class="border-2 border-yellow p-6 hover:bg-yellow/10 transition-all duration-300 group">
                             <div class="font-mono text-yellow mb-2 group-hover:text-white">{'>'} GITHUB</div>
-                            <div class="text-gray-400 text-sm">Ver repositorios</div>
+                            <div class="text-gray-400 text-sm" data-i18n="contact.github">View repositories</div>
                         </a>
 
                         <div class="border-2 border-neon p-6">
                             <div class="font-mono text-neon mb-2">{'>'} LOCATION</div>
-                            <div class="text-gray-400 text-sm">La Coruña, España</div>
+                            <div class="text-gray-400 text-sm" data-i18n="contact.location">A Coruña, Spain</div>
                         </div>
                     </div>
 
                     <div class="mt-8 md:mt-12 text-center">
-                        <a href="https://wa.me/34614065223?text=Hola%20Elías%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20conversar%20sobre%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="inline-block cyber-border px-6 md:px-12 py-3 md:py-4 font-mono text-sm md:text-base lg:text-xl hover:bg-neon/10 transition-all duration-300">
-                            {'>'} ENVIAR_MENSAJE()
+                        <a data-i18n-href="contact.whatsapp_href" href="https://wa.me/34614065223?text=Hi%20El%C3%ADas%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener noreferrer" class="inline-block cyber-border px-6 md:px-12 py-3 md:py-4 font-mono text-sm md:text-base lg:text-xl hover:bg-neon/10 transition-all duration-300">
+                            <span data-i18n="contact.send">{'>'} SEND_MESSAGE()</span>
                         </a>
                     </div>
                 </div>
@@ -1351,17 +1360,182 @@
         <div class="container mx-auto px-4 md:px-6">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="font-mono text-gray-500 text-xs md:text-sm text-center md:text-left">
-                    © 2025 <span class="text-neon">Elías Carrasco Aguayo</span> | Full Stack Developer
+                    © 2026 <span class="text-neon">Elías Carrasco Aguayo</span> | Full Stack Developer
                 </div>
                 <div class="flex flex-wrap justify-center gap-4 md:gap-6 font-mono text-xs md:text-sm">
-                    <a href="#inicio" class="text-gray-500 hover:text-neon transition">Inicio</a>
-                    <a href="#servicios" class="text-gray-500 hover:text-cyan transition">Servicios</a>
-                    <a href="#proyectos" class="text-gray-500 hover:text-magenta transition">Proyectos</a>
-                    <a href="#contacto" class="text-gray-500 hover:text-yellow transition">Contacto</a>
+                    <a href="#inicio" class="text-gray-500 hover:text-neon transition" data-i18n="nav.home">Home</a>
+                    <a href="#servicios" class="text-gray-500 hover:text-cyan transition" data-i18n="nav.services">Services</a>
+                    <a href="#proyectos" class="text-gray-500 hover:text-magenta transition" data-i18n="nav.projects">Projects</a>
+                    <a href="#contacto" class="text-gray-500 hover:text-yellow transition" data-i18n="nav.contact">Contact</a>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- i18n: inglés por defecto, español si el navegador lo pide o el usuario lo elige -->
+    <script>
+        const I18N = {
+            "meta.title": { en: "Elías Carrasco Aguayo - Full Stack Laravel Developer / DevOps", es: "Elías Carrasco Aguayo - Desarrollador Full Stack Laravel / DevOps" },
+            "meta.description": { en: "Full Stack Developer specialized in Laravel, PHP and MySQL. I build robust web applications, process automation and technical consulting from A Coruña, Spain.", es: "Full Stack Developer especializado en Laravel, PHP y MySQL. Desarrollo aplicaciones web robustas, automatización de procesos y consultoría técnica desde La Coruña, España." },
+            "meta.keywords": { en: "full stack developer, Laravel, PHP, MySQL, web development, DevOps, A Coruña, Spain, programmer, VPS, automation", es: "desarrollador full stack, Laravel, PHP, MySQL, desarrollo web, La Coruña, España, programador, VPS, automatización" },
+            "meta.og_description": { en: "Full Stack Developer specialized in Laravel, PHP and MySQL. Robust web applications and process automation.", es: "Full Stack Developer especializado en Laravel, PHP y MySQL. Desarrollo aplicaciones web robustas y automatización de procesos." },
+            "meta.tw_description": { en: "Full Stack Developer specialized in Laravel, PHP and MySQL.", es: "Full Stack Developer especializado en Laravel, PHP y MySQL." },
+            "nav.home": { en: "Home", es: "Inicio" },
+            "nav.about": { en: "AboutMe", es: "SobreMi" },
+            "nav.services": { en: "Services", es: "Servicios" },
+            "nav.projects": { en: "Projects", es: "Proyectos" },
+            "nav.contact": { en: "Contact", es: "Contacto" },
+            "nav.menu_aria": { en: "Open menu", es: "Abrir menú" },
+            "nav.lang_aria": { en: "Language", es: "Idioma" },
+            "hero.const": { en: "<span class=\"text-neon\">const</span> developer = {'{'}", es: "<span class=\"text-neon\">const</span> desarrollador = {'{'}" },
+            "hero.role": { en: "\"Full Stack Laravel Developer / DevOps\"", es: "\"Desarrollador Full Stack Laravel / DevOps\"" },
+            "hero.location": { en: "\"A Coruña, Spain\"", es: "\"La Coruña, España\"" },
+            "hero.btn_projects": { en: "View_Projects()", es: "Ver_Proyectos()" },
+            "hero.btn_contact": { en: "Contact()", es: "Contactar()" },
+            "about.title": { en: "AboutMe", es: "SobreMí" },
+            "about.what_title": { en: "// What I do", es: "// Lo que hago" },
+            "about.p1": { en: "I help companies and technical teams <span class=\"text-neon font-bold\">digitize and automate their internal processes</span>, bringing development and operations together under a single strategy.", es: "Ayudo a empresas y equipos técnicos a <span class=\"text-neon font-bold\">digitalizar y automatizar sus procesos internos</span>, integrando desarrollo y operación en una misma estrategia." },
+            "about.p2": { en: "I build web systems with <span class=\"text-cyan font-bold\">Laravel</span> and <span class=\"text-cyan font-bold\">MySQL/PostgreSQL</span> databases, deployed on secure, optimized <span class=\"text-cyan font-bold\">VPS</span> infrastructure.", es: "Desarrollo sistemas web en <span class=\"text-cyan font-bold\">Laravel</span> con bases de datos <span class=\"text-cyan font-bold\">MySQL/PostgreSQL</span>, desplegados en infraestructura <span class=\"text-cyan font-bold\">VPS</span> segura y optimizada." },
+            "about.p3": { en: "My background in IT support, scripting and DevOps lets me build solutions that <span class=\"text-magenta font-bold\">reduce human error</span>, improve traceability and boost productivity.", es: "Mi experiencia en soporte IT, scripting y DevOps me permite crear soluciones que <span class=\"text-magenta font-bold\">reducen errores humanos</span>, mejoran la trazabilidad y aumentan la productividad." },
+            "about.p4": { en: "My goal: <span class=\"text-yellow font-bold\">technology should work for people, not the other way around.</span>", es: "Mi meta: <span class=\"text-yellow font-bold\">que la tecnología trabaje por las personas, no al revés.</span>" },
+            "about.stat_projects": { en: "active projects", es: "proyectos activos" },
+            "about.stat_years": { en: "years of experience", es: "años experiencia" },
+            "about.stat_tech": { en: "technologies", es: "tecnologías" },
+            "about.stat_remote": { en: "remote work", es: "trabajo remoto" },
+            "about.fun_title": { en: "// Just For Fun", es: "// Por Puro Gusto" },
+            "about.fun_p": { en: "Technology isn't just my job, it's what I do when I'm done working. I run virtual machines at home where I install things, break them and learn. Not because I have to, but because I love it.", es: "La tecnología no es solo mi trabajo, es lo que hago cuando termino de trabajar. Tengo máquinas virtuales corriendo en casa donde instalo, rompo y aprendo. No porque toque, sino porque me apasiona." },
+            "about.clients": { en: "They've trusted me:", es: "Han confiado en mí:" },
+            "services.title": { en: "Services", es: "Servicios" },
+            "services.fullstack_title": { en: "Full Stack Development", es: "Desarrollo Full Stack" },
+            "services.fullstack_p": { en: "I design and build complete web applications: from database architecture to the user interface. REST APIs, authentication, admin panels, payment integrations — whatever your project needs.", es: "Diseño y construyo aplicaciones web completas: desde la arquitectura de base de datos hasta la interfaz de usuario. APIs REST, autenticación, paneles de administración, integraciones de pago — lo que necesite tu proyecto." },
+            "services.devops_p": { en: "I set up continuous deployment pipelines, hardened VPS servers and reproducible Docker environments. The code I write reaches production automatically, monitored and with no surprises.", es: "Configuro pipelines de despliegue continuo, servidores VPS seguros y entornos Docker reproducibles. El código que escribo llega a producción de forma automatizada, monitorizada y sin sorpresas." },
+            "services.auto_title": { en: "Automation", es: "Automatización" },
+            "services.auto_p": { en: "Scripts and workflows that eliminate repetitive work", es: "Scripts y workflows que eliminan trabajo repetitivo" },
+            "services.db_title": { en: "Databases", es: "Bases de Datos" },
+            "services.db_p": { en: "MySQL/PostgreSQL design, optimization and migrations", es: "Diseño, optimización y migraciones MySQL/PostgreSQL" },
+            "services.vps_title": { en: "VPS Servers", es: "Servidores VPS" },
+            "services.vps_p": { en: "Server setup, hardening and maintenance", es: "Configuración, hardening y mantenimiento de servidores" },
+            "services.consult_title": { en: "Consulting", es: "Consultoría" },
+            "services.consult_p": { en: "Software architecture and tech stack decisions", es: "Arquitectura de software y decisiones de stack técnico" },
+            "services.it_title": { en: "IT Support", es: "Soporte IT" },
+            "services.it_p": { en: "Troubleshooting and internal infrastructure", es: "Resolución de problemas e infraestructura interna" },
+            "idea.title": { en: "Got an idea?", es: "¿Tienes una idea?" },
+            "idea.p": { en: "That's how RugbyKP was born — an idea that became a real SaaS. I love working with people who want to build something from scratch. I'm open to all kinds of projects: mobile apps, games, SaaS platforms, you name it. If you have an interesting idea and want to make it real, let's talk — we can build something together.", es: "Así nació RugbyKP — una idea que se convirtió en un SaaS real. Me motiva colaborar con personas que quieren construir algo desde cero. Estoy abierto a todo tipo de proyectos: aplicaciones mobile, juegos, plataformas SaaS, lo que sea. Si tienes una idea interesante y quieres hacerla realidad, hablemos — podemos construir algo juntos." },
+            "idea.btn": { en: "Tell_me_your_idea()", es: "Cuéntame_tu_idea()" },
+            "projects.title": { en: "Projects", es: "Proyectos" },
+            "projects.filter_all": { en: "[ALL]", es: "[TODOS]" },
+            "projects.filter_systems": { en: "[WEB_SYSTEMS]", es: "[SISTEMAS_WEB]" },
+            "projects.filter_landing": { en: "[LANDING_PAGES]", es: "[LANDING_PAGES]" },
+            "projects.view_site": { en: "{'>'} VIEW_SITE", es: "{'>'} VER_SITIO" },
+            "projects.badge_gov": { en: "🏛️ GOVERNMENT", es: "🏛️ GOBIERNO" },
+            "projects.badge_ai": { en: "🤖 AI", es: "🤖 IA" },
+            "projects.badge_system": { en: "🚀 SYSTEM", es: "🚀 SISTEMA" },
+            "projects.p1_title": { en: "Sports Analysis SaaS", es: "SaaS Análisis Deportivo" },
+            "projects.p1_p": { en: "Multi-tenant SaaS platform for rugby video analysis. Laravel backend + Vue 3 / TypeScript frontend. Automated CI/CD, production monitoring, video streaming via CDN, 2FA authentication and automated E2E tests.", es: "Plataforma multi-tenant SaaS para análisis de video en rugby. Backend Laravel + frontend Vue 3 / TypeScript. CI/CD automatizado, monitoreo en producción, streaming de video via CDN, autenticación 2FA y tests E2E automatizados." },
+            "projects.p1_alt2": { en: "RugbyKP view", es: "RugbyKP vista" },
+            "projects.p2_p": { en: "E-commerce for an artisan pizzeria with cart, product customization and Flow payment integration.", es: "E-commerce de pizzería artesanal con carrito, personalización de productos e integración de pago con Flow." },
+            "projects.p2_alt_menu": { en: "Menu", es: "Menú" },
+            "projects.p2_alt_cart": { en: "Cart", es: "Carrito" },
+            "projects.p2_alt_order": { en: "Order", es: "Pedido" },
+            "projects.p2_alt_pay": { en: "Flow payment", es: "Pago Flow" },
+            "projects.p3_title": { en: "Cadastral Plans Registry", es: "Libro de Planos Catastrales" },
+            "projects.p3_p": { en: "Cadastral plan management system for the SEREMI of National Assets, Government of Chile. Used on an internal network.", es: "Sistema de gestión de planos catastrales para la SEREMI de Bienes Nacionales, Gobierno de Chile. Uso en red interna." },
+            "projects.p3_alt": { en: "Plans registry", es: "Libro de Planos" },
+            "projects.p3_tag_gov": { en: "#Government", es: "#Gobierno" },
+            "projects.p3_tag_cad": { en: "#Cadastre", es: "#Catastro" },
+            "projects.p4_title": { en: "Automatic Email Replies", es: "Respuesta Automática a Correos" },
+            "projects.p4_p": { en: "Email reply automation using the OpenAI API. It classifies, drafts and answers emails based on business context.", es: "Automatización de respuestas de correo con API de OpenAI. Clasifica, redacta y responde emails según contexto del negocio." },
+            "projects.p4_alt1": { en: "Email management", es: "Gestión correos" },
+            "projects.p4_alt2": { en: "Automatic reply", es: "Respuesta automática" },
+            "projects.p4_tag_auto": { en: "#Automation", es: "#Automatización" },
+            "projects.p5_title": { en: "Los Troncos Rugby Club Website", es: "Sitio Web Los Troncos Rugby Club" },
+            "projects.p5_p": { en: "Institutional website with admin panel, match calendar and member management for a Chilean rugby club.", es: "Sitio institucional con panel de administración, calendario de partidos y gestión de socios para club de rugby chileno." },
+            "projects.p5_alt_cal": { en: "Calendar", es: "Calendario" },
+            "projects.p6_video_aria": { en: "Supply Request System demo", es: "Demo del Sistema de Solicitud de Insumos" },
+            "projects.video_fallback": { en: "Your browser does not support the video element.", es: "Tu navegador no soporta el elemento de video." },
+            "projects.p6_title": { en: "Supply Request System", es: "Sistema Solicitud Insumos" },
+            "projects.p6_p": { en: "End-to-end Laravel 12 + MySQL system on a VPS. Automated processes, saving 15 hours a week.", es: "Sistema integral Laravel 12 + MySQL en VPS. Automatizó procesos ahorrando 15h semanales." },
+            "projects.l1_alt": { en: "Millenium - Building Management", es: "Millenium - Administración de Edificios" },
+            "projects.l1_p": { en: "Corporate landing page for building and condominium management with full-service offerings.", es: "Landing corporativa para administración de edificios y condominios con servicios integrales." },
+            "projects.l2_alt": { en: "IAASAM - Mental Health", es: "IAASAM - Salud Mental" },
+            "projects.l2_p": { en: "Professional landing page for a mental health institute with an online booking system.", es: "Landing profesional para instituto de salud mental con sistema de reservas online." },
+            "projects.l3_alt": { en: "Imadent - Dental Clinic", es: "Imadent - Clínica Dental" },
+            "projects.l3_p": { en: "Modern landing page for a dental clinic with service information and contact details.", es: "Landing moderna para clínica dental con información de servicios y contacto." },
+            "contact.title": { en: "Contact", es: "Contacto" },
+            "contact.location_line": { en: "A Coruña, Spain | On-site • Hybrid • Remote", es: "La Coruña, España | Presencial • Híbrido • Remoto" },
+            "contact.linkedin": { en: "View professional profile", es: "Ver perfil profesional" },
+            "contact.github": { en: "View repositories", es: "Ver repositorios" },
+            "contact.location": { en: "A Coruña, Spain", es: "La Coruña, España" },
+            "contact.whatsapp_href": { en: "https://wa.me/34614065223?text=Hi%20El%C3%ADas%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project", es: "https://wa.me/34614065223?text=Hola%20Elías%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20conversar%20sobre%20un%20proyecto" },
+            "contact.send": { en: "{'>'} SEND_MESSAGE()", es: "{'>'} ENVIAR_MENSAJE()" }
+        };
+
+        (function () {
+            const SUPPORTED = ['en', 'es'];
+            const ATTRS = ['content', 'alt', 'aria-label', 'href'];
+
+            function detectLang() {
+                try {
+                    const saved = localStorage.getItem('lang');
+                    if (SUPPORTED.includes(saved)) return saved;
+                } catch (e) {}
+                const prefs = navigator.languages && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || 'en'];
+                for (const l of prefs) {
+                    const code = String(l || '').slice(0, 2).toLowerCase();
+                    if (SUPPORTED.includes(code)) return code;
+                }
+                return 'en';
+            }
+
+            function t(key, lang) {
+                const entry = I18N[key];
+                return entry && entry[lang] != null ? entry[lang] : null;
+            }
+
+            function applyLang(lang) {
+                document.documentElement.lang = lang;
+                window.currentLang = lang;
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const value = t(el.getAttribute('data-i18n'), lang);
+                    if (value === null) return;
+                    if (el.tagName === 'TITLE') document.title = value;
+                    else el.innerHTML = value;
+                });
+
+                ATTRS.forEach(attr => {
+                    document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => {
+                        const value = t(el.getAttribute('data-i18n-' + attr), lang);
+                        if (value !== null) el.setAttribute(attr, value);
+                    });
+                });
+
+                // La narración mp3 está grabada en español: solo suena en ES
+                document.querySelectorAll('audio').forEach(a => { a.muted = (lang !== 'es'); });
+
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-lang') === lang;
+                    btn.classList.toggle('text-neon', active);
+                    btn.classList.toggle('text-gray-500', !active);
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+            }
+
+            window.setLang = function (lang) {
+                if (!SUPPORTED.includes(lang)) return;
+                try { localStorage.setItem('lang', lang); } catch (e) {}
+                applyLang(lang);
+            };
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => window.setLang(btn.getAttribute('data-lang')));
+            });
+
+            applyLang(detectLang());
+        })();
+    </script>
 
     <!-- JavaScript -->
     <script>
