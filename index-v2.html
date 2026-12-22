@@ -813,6 +813,39 @@
                 display: none;
             }
         }
+
+        /* ═══ Botones en móvil / pantallas táctiles ═══
+           El desenfoque de vidrio anidado (botón dentro de panel de vidrio) se pinta
+           lechoso en navegadores móviles y el :hover se queda pegado al tocar.
+           Aquí el botón usa un color fijo equivalente al que se ve en escritorio. */
+        @media (max-width: 768px), (hover: none) {
+            .glass-beta .neon-btn,
+            .glass-beta a.cyber-border,
+            .glass-beta a.border-2:not(.glass),
+            .glass-beta button.border-2 {
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .glass-beta .neon-btn,
+            .glass-beta .neon-btn:hover,
+            .glass-beta a.cyber-border,
+            .glass-beta a.cyber-border:hover {
+                background: #0f3d2e !important;
+                border-color: rgba(0, 255, 157, 0.55) !important;
+                color: #eafff6;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                animation: none;
+            }
+            .glass-beta .neon-btn::before {
+                display: none;
+            }
+            .glass-beta #inicio a.border-2:not(.glass),
+            .glass-beta #inicio a.border-2:not(.glass):hover {
+                background-color: #0b1a1e;
+                color: #fff;
+            }
+        }
     </style>
 </head>
 <body class="bg-black text-white overflow-x-hidden glass-beta">
@@ -838,7 +871,7 @@
         <div id="scroll-progress" aria-hidden="true"></div>
         <div class="container mx-auto px-4 md:px-6 py-4">
             <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold text-neon neon-text">{'-'}</div>
+                <a href="#inicio" data-i18n-aria-label="nav.home" aria-label="Home" class="text-2xl font-bold text-neon neon-text">{'-'}</a>
 
                 <div class="flex items-center gap-4 md:gap-8">
                 <!-- Menú Desktop -->
