@@ -183,104 +183,100 @@
             animation-delay: 1s;
         }
 
-        /* Preloader Styles */
+        /* Preloader: tarjeta de vidrio con el logo y una línea de carga */
         #loader-wrapper {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #030607;
+            transition: opacity 0.55s ease, visibility 0s linear 0.55s;
         }
-
+        #loader-wrapper .loader-glow {
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        #loader-wrapper .loader-glow.g1 {
+            top: -22vmax;
+            left: -14vmax;
+            background: radial-gradient(circle, rgba(0, 255, 157, 0.30) 0%, rgba(0, 255, 157, 0.09) 38%, transparent 66%);
+        }
+        #loader-wrapper .loader-glow.g2 {
+            bottom: -26vmax;
+            right: -18vmax;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.24) 0%, rgba(255, 0, 229, 0.08) 40%, transparent 66%);
+        }
         #loader {
-            display: block;
             position: relative;
-            left: 50%;
-            top: 50%;
-            width: 150px;
-            height: 150px;
-            margin: -75px 0 0 -75px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-top-color: #00ff9d; /* neon */
-            z-index: 1001;
-            animation: spin 2s linear infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            padding: 30px 44px 26px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            backdrop-filter: blur(16px) saturate(150%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            transition: transform 0.55s ease, opacity 0.4s ease;
         }
-
-        #loader:before {
-            content: "";
+        #loader .loader-logo {
+            font: 700 2.25rem/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: #00ff9d;
+            text-shadow: 0 0 22px rgba(0, 255, 157, 0.55);
+            animation: loader-breathe 1.8s ease-in-out infinite;
+        }
+        #loader .loader-bar {
+            position: relative;
+            width: 132px;
+            height: 2px;
+            border-radius: 2px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.10);
+        }
+        #loader .loader-bar::before {
+            content: '';
             position: absolute;
-            top: 5px;
-            left: 5px;
-            right: 5px;
-            bottom: 5px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-top-color: #00f0ff; /* cyan */
-            animation: spin 3s linear infinite;
-        }
-
-        #loader:after {
-            content: "";
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            left: 15px;
-            bottom: 15px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-top-color: #ff00e5; /* magenta */
-            animation: spin 1.5s linear infinite;
-        }
-
-        #loader-wrapper .loader-section {
-            position: fixed;
             top: 0;
-            width: 51%;
-            height: 100%;
-            background: #000;
-            z-index: 1000;
-            transform: translateX(0);
-        }
-
-        #loader-wrapper .loader-section.section-left {
+            bottom: 0;
             left: 0;
+            width: 45%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #00ff9d, #00f0ff 55%, #ff00e5);
+            animation: loader-slide 1.15s ease-in-out infinite;
         }
-
-        #loader-wrapper .loader-section.section-right {
-            right: 0;
+        @keyframes loader-slide {
+            0%   { transform: translateX(-110%); }
+            100% { transform: translateX(245%); }
         }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
+        @keyframes loader-breathe {
+            0%, 100% { opacity: 0.75; }
+            50%      { opacity: 1; }
         }
-
-        /* Loaded State */
-        body.loaded #loader-wrapper .loader-section.section-left {
-            transform: translateX(-100%);
-            transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1.000);
-        }
-
-        body.loaded #loader-wrapper .loader-section.section-right {
-            transform: translateX(100%);
-            transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1.000);
-        }
-
-        body.loaded #loader {
-            opacity: 0;
-            transition: all 0.3s ease-out;
-        }
-
         body.loaded #loader-wrapper {
+            opacity: 0;
             visibility: hidden;
-            transform: translateY(-100%);
-            transition: all 0.3s 1s ease-out;
+            pointer-events: none;
+        }
+        body.loaded #loader {
+            transform: scale(1.06);
+            opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #loader .loader-logo,
+            #loader .loader-bar::before {
+                animation: none;
+            }
+            #loader .loader-bar::before {
+                width: 100%;
+            }
         }
 
         /* ── Circuito animado sección #idea ── */
@@ -822,10 +818,13 @@
 <body class="bg-black text-white overflow-x-hidden glass-beta">
 
     <!-- Preloader -->
-    <div id="loader-wrapper">
-        <div id="loader"></div>
-        <div class="loader-section section-left"></div>
-        <div class="loader-section section-right"></div>
+    <div id="loader-wrapper" aria-hidden="true">
+        <span class="loader-glow g1"></span>
+        <span class="loader-glow g2"></span>
+        <div id="loader">
+            <div class="loader-logo">{'-'}</div>
+            <div class="loader-bar"></div>
+        </div>
     </div>
 
     <!-- Grid background -->
@@ -2222,11 +2221,21 @@
         });
 
         // PRELOADER
-        window.addEventListener('load', function() {
-            setTimeout(function() {
+        // Se oculta al terminar de cargar (mínimo 1.8 s para que se alcance a ver)
+        // y, como seguro, a los 5 s aunque algún recurso siga cargando.
+        (function() {
+            var start = Date.now();
+            var done = false;
+            function hide() {
+                if (done) return;
+                done = true;
                 document.body.classList.add('loaded');
-            }, 1000);
-        });
+            }
+            window.addEventListener('load', function() {
+                setTimeout(hide, Math.max(0, 1800 - (Date.now() - start)));
+            });
+            setTimeout(hide, 5000);
+        })();
 
         // CIRCUITO ANIMADO — sección #idea
         document.addEventListener('DOMContentLoaded', function() {
