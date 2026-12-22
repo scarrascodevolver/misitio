@@ -308,9 +308,518 @@
                 opacity: 0.1;
             }
         }
+
+        /* ═══════════════════════════════════════════════════════════
+           GLASS BETA — capa de estilos sobre el diseño original.
+           Todo cuelga de body.glass-beta: quitar esa clase = sitio original.
+           ═══════════════════════════════════════════════════════════ */
+        @property --spot {
+            syntax: '<number>';
+            inherits: false;
+            initial-value: 0;
+        }
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 255, 157, 0.35) transparent;
+        }
+        .glass-beta ::selection {
+            background: rgba(0, 255, 157, 0.3);
+            color: #fff;
+        }
+
+        /* ── Fondo ambiental: luces que se mueven lento detrás del vidrio ── */
+        .glass-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .glass-ambient span {
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            will-change: transform;
+            animation: glass-drift 28s ease-in-out infinite alternate;
+        }
+        .glass-ambient .b1 {
+            top: -22vmax;
+            left: -14vmax;
+            background: radial-gradient(circle, rgba(0, 255, 157, 0.20) 0%, rgba(0, 255, 157, 0.06) 38%, transparent 66%);
+        }
+        .glass-ambient .b2 {
+            top: 18vh;
+            right: -24vmax;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, rgba(0, 240, 255, 0.05) 38%, transparent 66%);
+            animation-duration: 34s;
+            animation-delay: -8s;
+        }
+        .glass-ambient .b3 {
+            bottom: -30vmax;
+            left: 22vw;
+            background: radial-gradient(circle, rgba(255, 0, 229, 0.13) 0%, rgba(255, 0, 229, 0.04) 38%, transparent 66%);
+            animation-duration: 40s;
+            animation-delay: -16s;
+        }
+        @keyframes glass-drift {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            50%  { transform: translate3d(7vw, 6vh, 0) scale(1.12); }
+            100% { transform: translate3d(-5vw, 11vh, 0) scale(0.94); }
+        }
+
+        /* ── Navegación de vidrio + barra de progreso ── */
+        .glass-beta nav.fixed {
+            background: rgba(6, 10, 12, 0.40) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-beta nav.fixed.scrolled {
+            background: rgba(6, 10, 12, 0.66) !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+        .glass-beta #mobile-menu {
+            background: rgba(6, 10, 12, 0.94) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .glass-beta nav [role="group"] {
+            border-radius: 8px;
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        #scroll-progress {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 2px;
+            transform: scaleX(0);
+            transform-origin: left center;
+            background: linear-gradient(90deg, #00ff9d, #00f0ff 55%, #ff00e5);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* ── Glow neón más sobrio (sin parpadeo) ── */
+        .glass-beta .neon-text {
+            animation: none;
+            opacity: 1;
+            text-shadow: 0 0 18px rgba(0, 255, 157, 0.45);
+        }
+
+        /* ── Panel de vidrio (base) ── */
+        .glass-beta .cyber-border,
+        .glass-beta .glass {
+            --accent: 0, 255, 157;
+            --mx: 50%;
+            --my: 0px;
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.035) !important;
+            background-image:
+                radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--accent), var(--spot)), transparent 62%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0) 46%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(var(--accent), 0.20) !important;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, translate 0.3s ease, --spot 0.35s ease,
+                        opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .glass-beta .glass[class*="border-cyan"]    { --accent: 0, 240, 255; }
+        .glass-beta .glass[class*="border-magenta"] { --accent: 255, 0, 229; }
+        .glass-beta .glass[class*="border-yellow"]  { --accent: 255, 238, 0; }
+        .glass-beta .glass[class*="border-gray-500"] { --accent: 255, 255, 255; }
+
+        .glass-beta .cyber-border:hover,
+        .glass-beta .glass:hover {
+            --spot: 0.13;
+            border-color: rgba(var(--accent), 0.48) !important;
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45), 0 0 26px rgba(var(--accent), 0.10),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Vidrio neutro (servicios secundarios): borde blanco, color solo al pasar el mouse */
+        .glass-beta .glass-neutral {
+            border-color: rgba(255, 255, 255, 0.10) !important;
+            border-radius: 14px;
+        }
+        .glass-beta .glass-neutral:hover,
+        .glass-beta .project-card .cyber-border:hover,
+        .glass-beta .project-card .glass:hover {
+            translate: 0 -4px;
+        }
+
+        /* Vidrio dentro de vidrio: sin segundo blur (no aporta y cuesta rendimiento) */
+        .glass-beta .cyber-border .glass {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Marcas de esquina del diseño original, ahora finas y con brillo */
+        .glass-beta .cyber-border::before,
+        .glass-beta .cyber-border::after {
+            height: 2px;
+            width: 44px;
+            border-radius: 2px;
+        }
+        .glass-beta .cyber-border::before {
+            top: -1px;
+            left: 28px;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+        }
+        .glass-beta .cyber-border::after {
+            bottom: -1px;
+            right: 28px;
+            box-shadow: 0 0 12px rgba(255, 0, 229, 0.8);
+        }
+
+        /* Tarjetas de estadísticas: conservan la barra de color a la izquierda */
+        .glass-beta .glass-stat {
+            border-left: 3px solid rgb(var(--accent)) !important;
+            border-radius: 14px;
+        }
+
+        /* La tarjeta "¿Tienes una idea?" deja ver el circuito animado detrás */
+        .glass-beta #idea .cyber-border {
+            background-color: rgba(255, 255, 255, 0.02) !important;
+            -webkit-backdrop-filter: blur(3px) saturate(140%);
+            backdrop-filter: blur(3px) saturate(140%);
+        }
+
+        /* ── Hero: ventana de editor en vidrio ── */
+        .glass-beta .hero-window {
+            padding: 1.1rem 1rem 1.5rem;
+        }
+        .hero-window-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 1.1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .hero-window-bar span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .hero-window-bar span:nth-child(1) { background: rgba(255, 0, 229, 0.65); }
+        .hero-window-bar span:nth-child(2) { background: rgba(255, 238, 0, 0.65); }
+        .hero-window-bar span:nth-child(3) { background: rgba(0, 255, 157, 0.65); }
+        .hero-window-bar em {
+            margin-left: 10px;
+            font-style: normal;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.38);
+        }
+        @media (min-width: 768px) {
+            .glass-beta .hero-window {
+                padding: 1.5rem 2rem 2.25rem;
+            }
+        }
+
+        /* ── Botones ── */
+        .glass-beta .neon-btn {
+            overflow: hidden;
+            background: rgba(0, 255, 157, 0.10);
+            border: 1px solid rgba(0, 255, 157, 0.45);
+            border-radius: 10px;
+            color: #eafff6;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-beta .neon-btn::before {
+            /* reflejo que cruza el botón al pasar el mouse */
+            inset: 0 auto 0 -60%;
+            width: 45%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+        .glass-beta .neon-btn:hover::before {
+            left: 120%;
+        }
+        .glass-beta .neon-btn i {
+            display: none;
+        }
+        .glass-beta .neon-btn:hover {
+            background: rgba(0, 255, 157, 0.20);
+            border-color: rgba(0, 255, 157, 0.8);
+            color: #fff;
+            animation: none;
+            box-shadow: 0 8px 30px rgba(0, 255, 157, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .glass-beta a.border-2:not(.glass),
+        .glass-beta button.border-2 {
+            border-width: 1px;
+            border-radius: 10px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+        .glass-beta .filter-btn.bg-black {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+        }
+        .glass-beta div.inline-block.border-2 {
+            /* STATUS: AVAILABLE */
+            border-width: 1px;
+            border-radius: 999px;
+        }
+
+        /* ── Detalles: etiquetas, imágenes, overlays ── */
+        .glass-beta .font-mono.text-xs > span.border,
+        .glass-beta .cyber-border > .absolute.border {
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .glass-beta .project-card span.px-3 {
+            border-radius: 999px;
+        }
+        .glass-beta .project-card .bg-gray-900 {
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .glass-beta [class*="group-hover/img:bg-black"] {
+            background-color: rgba(0, 0, 0, 0.42) !important;
+            -webkit-backdrop-filter: blur(7px);
+            backdrop-filter: blur(7px);
+        }
+
+        /* ── Banda de logos con desvanecido en los bordes ── */
+        .glass-beta .logos-band {
+            padding: 1.25rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        }
+
+        .glass-beta footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* ── Aparición suave al hacer scroll (la clase la pone el JS) ── */
+        .glass-beta .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+        }
+        .glass-beta h2.reveal {
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .glass-beta .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── Móvil: menos blur = más fluido ── */
+        @media (max-width: 768px) {
+            .glass-beta .cyber-border,
+            .glass-beta .glass {
+                -webkit-backdrop-filter: blur(10px) saturate(140%);
+                backdrop-filter: blur(10px) saturate(140%);
+                border-radius: 14px;
+            }
+            .glass-beta .cyber-border .glass {
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+            }
+        }
+
+        /* ── Accesibilidad: sin movimiento si el usuario lo pide ── */
+        @media (prefers-reduced-motion: reduce) {
+            .glass-ambient span {
+                animation: none;
+            }
+            .glass-beta .reveal {
+                opacity: 1;
+                transform: none;
+            }
+            .glass-beta .neon-btn::before {
+                display: none;
+            }
+        }
+        @media (min-width: 1280px) {
+            .glass-beta .hero-window h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        /* ═══ Ronda 2: alineación ═══ */
+        /* Títulos de sección: todos centrados (antes unos a la izquierda y otros al centro) */
+        .glass-beta section > .container > h2 {
+            text-align: center;
+        }
+        /* Bloques de "Sobre mí" centrados igual que el resto de secciones */
+        .glass-beta #sobre-mi .max-w-6xl {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Estadísticas: número y texto centrados en vertical dentro de la tarjeta */
+        .glass-beta .glass-stat {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        /* Tarjetas de proyectos y servicios: las etiquetas quedan alineadas abajo en toda la fila */
+        .glass-beta .project-card > .cyber-border,
+        .glass-beta .project-card > .glass,
+        .glass-beta #servicios .cyber-border {
+            display: flex;
+            flex-direction: column;
+        }
+        .glass-beta .project-card > .cyber-border > :last-child,
+        .glass-beta .project-card > .glass > :last-child,
+        .glass-beta #servicios .cyber-border > :last-child {
+            margin-top: auto;
+        }
+        .glass-beta #servicios .cyber-border > p,
+        .glass-beta .project-card > .cyber-border > p,
+        .glass-beta .project-card > .glass > p {
+            margin-bottom: 1.25rem;
+        }
+        /* Hero: que role/stack/location quepan en una línea en escritorio */
+        @media (min-width: 1280px) {
+            .glass-beta .hero-window p.font-mono {
+                font-size: 1.0625rem;
+            }
+        }
+        /* Botón de WhatsApp: botón de vidrio, no panel con marcas de esquina */
+        .glass-beta a.cyber-border {
+            border-radius: 12px;
+            background-color: rgba(0, 255, 157, 0.10) !important;
+            border-color: rgba(0, 255, 157, 0.45) !important;
+            color: #eafff6;
+        }
+        .glass-beta a.cyber-border::before,
+        .glass-beta a.cyber-border::after {
+            display: none;
+        }
+        /* Mismo ancho en todas las secciones: bordes alineados con el menú, el hero y los proyectos */
+        .glass-beta #sobre-mi .max-w-6xl,
+        .glass-beta #servicios .max-w-6xl {
+            max-width: none;
+        }
+        /* "Chile Digital SPA" en una sola línea dentro de la banda de logos */
+        .glass-beta .logos-slider .font-mono {
+            white-space: nowrap;
+            font-size: 1.5rem;
+        }
+        /* Los logos no se aprietan entre sí: separación pareja en la banda */
+        .glass-beta .logos-slider > div {
+            flex-shrink: 0;
+        }
+
+        /* ═══ Ronda 3: luces de fondo más presentes ═══
+           Para subir o bajar la intensidad basta cambiar estos tres valores (0 = apagado). */
+        .glass-beta {
+            --luz-verde: 0.32;
+            --luz-cian: 0.28;
+            --luz-magenta: 0.22;
+        }
+        .glass-ambient .b1 {
+            background: radial-gradient(circle, rgba(0, 255, 157, var(--luz-verde)) 0%, rgba(0, 255, 157, calc(var(--luz-verde) * 0.3)) 38%, transparent 66%);
+        }
+        .glass-ambient .b2 {
+            background: radial-gradient(circle, rgba(0, 240, 255, var(--luz-cian)) 0%, rgba(0, 240, 255, calc(var(--luz-cian) * 0.3)) 38%, transparent 66%);
+        }
+        .glass-ambient .b3 {
+            background: radial-gradient(circle, rgba(255, 0, 229, var(--luz-magenta)) 0%, rgba(255, 0, 229, calc(var(--luz-magenta) * 0.3)) 38%, transparent 66%);
+        }
+        /* Halos propios del hero: más grandes, detrás de la ventana de vidrio, y con pulso lento */
+        .glass-beta #inicio > [aria-hidden="true"].absolute {
+            width: 30rem;
+            height: 30rem;
+            animation-duration: 7s;
+        }
+        .glass-beta #inicio > [aria-hidden="true"].absolute.bg-neon\/20 {
+            background-color: rgba(0, 255, 157, 0.26);
+        }
+        .glass-beta #inicio > [aria-hidden="true"].absolute.bg-cyan\/20 {
+            background-color: rgba(0, 240, 255, 0.26);
+        }
+        @media (max-width: 768px) {
+            .glass-beta #inicio > [aria-hidden="true"].absolute {
+                width: 16rem;
+                height: 16rem;
+            }
+        }
+
+        /* ═══ Foto del hero: marco de vidrio con halo (reemplaza los rectángulos que giraban) ═══ */
+        .glass-beta #inicio .rotate-2,
+        .glass-beta #inicio .-rotate-2 {
+            display: none;
+        }
+        .glass-beta .photo-glass {
+            --rx: 0deg;
+            --ry: 0deg;
+            padding: 10px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            backdrop-filter: blur(14px) saturate(150%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform 0.35s ease, border-color 0.3s ease;
+        }
+        /* Halo de color difuminado detrás del marco */
+        .glass-beta .photo-glass::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            z-index: -1;
+            border-radius: 34px;
+            background: linear-gradient(135deg, #00ff9d, #00f0ff 55%, #ff00e5);
+            filter: blur(36px);
+            opacity: 0.28;
+            transition: opacity 0.4s ease;
+        }
+        .glass-beta .group:hover .photo-glass {
+            border-color: rgba(0, 255, 157, 0.45);
+        }
+        .glass-beta .group:hover .photo-glass::before {
+            opacity: 0.45;
+        }
+        .glass-beta .photo-glass > .overflow-hidden {
+            border-radius: 14px;
+        }
+        /* Reflejo que cruza la foto al pasar el mouse */
+        .glass-beta .photo-glass > .overflow-hidden::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -70%;
+            width: 45%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.9s ease;
+            pointer-events: none;
+        }
+        .glass-beta .group:hover .photo-glass > .overflow-hidden::after {
+            left: 130%;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .glass-beta .photo-glass > .overflow-hidden::after {
+                display: none;
+            }
+        }
     </style>
 </head>
-<body class="bg-black text-white overflow-x-hidden">
+<body class="bg-black text-white overflow-x-hidden glass-beta">
 
     <!-- Preloader -->
     <div id="loader-wrapper">
@@ -322,8 +831,12 @@
     <!-- Grid background -->
     <div aria-hidden="true" class="fixed inset-0 bg-[linear-gradient(rgba(0,255,157,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,157,0.03)_1px,transparent_1px)] bg-[size:30px_30px] md:bg-[size:50px_50px] pointer-events-none"></div>
 
+    <!-- GLASS BETA: luces ambientales detrás del vidrio -->
+    <div aria-hidden="true" class="glass-ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
     <!-- Navegación -->
     <nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md border-b-2 border-neon/30">
+        <div id="scroll-progress" aria-hidden="true"></div>
         <div class="container mx-auto px-4 md:px-6 py-4">
             <div class="flex justify-between items-center">
                 <div class="text-2xl font-bold text-neon neon-text">{'-'}</div>
@@ -376,9 +889,10 @@
         <div class="container mx-auto px-4 md:px-6 relative z-10">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-16 items-center justify-between">
                 <!-- Contenido texto -->
-                <div class="flex-1 md:order-1 w-full">
+                <div class="flex-1 md:order-1 w-full glass hero-window">
+                    <div class="hero-window-bar" aria-hidden="true"><span></span><span></span><span></span><em>developer.js</em></div>
                     <div class="mb-4 md:mb-6 font-mono text-sm md:text-base text-gray-500" data-i18n="hero.const">
-                        <span class="text-neon">const</span> developer = {'{'}
+                        <span class="text-neon">const</span> developer = {
                     </div>
 
                     <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 ml-4 md:ml-8">
@@ -398,7 +912,7 @@
                    
                 </div>
 
-                <div class="font-mono text-sm md:text-base text-gray-500 mb-6 md:mb-8">{'}'}</div>
+                <div class="font-mono text-sm md:text-base text-gray-500 mb-6 md:mb-8">}</div>
 
                 <div class="flex flex-wrap gap-3 md:gap-4 ml-4 md:ml-8">
                     <a href="#proyectos" class="neon-btn px-6 md:px-8 py-2 md:py-3 font-mono text-sm md:text-base transition-all duration-300">
@@ -413,7 +927,7 @@
 
                 <!-- Foto perfil -->
                 <div class="relative group md:order-2 flex-shrink-0 w-full md:w-auto mt-8 md:mt-0">
-                    <div class="relative w-full max-w-sm mx-auto md:max-w-none md:w-[450px]">
+                    <div class="relative w-full max-w-sm mx-auto md:max-w-none md:w-[450px] photo-glass">
                         <!-- Borde animado -->
                         <div class="absolute inset-0 border-2 border-neon rounded-lg transform rotate-2 group-hover:rotate-3 transition-transform duration-300"></div>
                         <div class="absolute inset-0 border-2 border-cyan rounded-lg transform -rotate-2 group-hover:-rotate-3 transition-transform duration-300"></div>
@@ -438,9 +952,7 @@
     <section id="sobre-mi" class="py-12 md:py-20 relative">
         <div class="container mx-auto px-4 md:px-6 relative z-10">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 md:mb-12 font-mono">
-                <span class="text-cyan">{'<'}</span>
-                <span class="text-white" data-i18n="about.title">AboutMe</span>
-                <span class="text-cyan">{' />'}</span>
+                <span class="text-cyan">&lt;</span><span class="text-white" data-i18n="about.title">AboutMe</span><span class="text-cyan"> /&gt;</span>
             </h2>
 
             <div class="grid md:grid-cols-2 gap-8 md:gap-12 max-w-6xl">
@@ -461,19 +973,19 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 md:gap-6">
-                    <div class="border-l-4 border-neon pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
+                    <div class="glass glass-stat border-l-4 border-neon pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-neon mb-2">9+</div>
                         <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_projects">active projects</div>
                     </div>
-                    <div class="border-l-4 border-cyan pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
+                    <div class="glass glass-stat border-l-4 border-cyan pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-cyan mb-2">6+</div>
                         <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_years">years of experience</div>
                     </div>
-                    <div class="border-l-4 border-magenta pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
+                    <div class="glass glass-stat border-l-4 border-magenta pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-magenta mb-2">10+</div>
                         <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_tech">technologies</div>
                     </div>
-                    <div class="border-l-4 border-yellow pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
+                    <div class="glass glass-stat border-l-4 border-yellow pl-3 md:pl-6 bg-black/50 p-4 md:p-6">
                         <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-yellow mb-2">100%</div>
                         <div class="text-gray-400 font-mono text-xs md:text-sm" data-i18n="about.stat_remote">remote work</div>
                     </div>
@@ -496,7 +1008,7 @@
             <p class="text-center text-gray-400 font-mono text-lg mb-10 font-semibold" data-i18n="about.clients">They've trusted me:</p>
 
             <!-- Contenedor con overflow hidden - Ancho completo -->
-            <div class="overflow-hidden relative w-full">
+            <div class="overflow-hidden relative w-full logos-band">
                 <div class="logos-slider gap-16">
                             <!-- Set 1 de logos -->
                             <div class="flex items-center justify-center min-w-[150px] transition-all duration-300">
@@ -570,9 +1082,7 @@
     <section id="servicios" class="py-12 md:py-20 relative bg-gradient-to-b from-transparent to-black/50">
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 font-mono text-center">
-                <span class="text-yellow">{'<'}</span>
-                <span class="text-white" data-i18n="services.title">Services</span>
-                <span class="text-yellow">{' />'}</span>
+                <span class="text-yellow">&lt;</span><span class="text-white" data-i18n="services.title">Services</span><span class="text-yellow"> /&gt;</span>
             </h2>
 
             <!-- Servicios principales -->
@@ -620,7 +1130,7 @@
             <!-- Servicios secundarios -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
 
-                <div class="border border-gray-800 p-5 bg-black/60 hover:border-magenta/50 hover:bg-magenta/5 transition-all duration-300 group">
+                <div class="glass glass-neutral border border-gray-800 p-5 bg-black/60 hover:border-magenta/50 hover:bg-magenta/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-magenta mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>
                     </svg>
@@ -628,7 +1138,7 @@
                     <p class="text-gray-500 text-xs" data-i18n="services.auto_p">Scripts and workflows that eliminate repetitive work</p>
                 </div>
 
-                <div class="border border-gray-800 p-5 bg-black/60 hover:border-yellow/50 hover:bg-yellow/5 transition-all duration-300 group">
+                <div class="glass glass-neutral border border-gray-800 p-5 bg-black/60 hover:border-yellow/50 hover:bg-yellow/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-yellow mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
                     </svg>
@@ -636,7 +1146,7 @@
                     <p class="text-gray-500 text-xs" data-i18n="services.db_p">MySQL/PostgreSQL design, optimization and migrations</p>
                 </div>
 
-                <div class="border border-gray-800 p-5 bg-black/60 hover:border-neon/50 hover:bg-neon/5 transition-all duration-300 group">
+                <div class="glass glass-neutral border border-gray-800 p-5 bg-black/60 hover:border-neon/50 hover:bg-neon/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-neon mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/>
                     </svg>
@@ -644,7 +1154,7 @@
                     <p class="text-gray-500 text-xs" data-i18n="services.vps_p">Server setup, hardening and maintenance</p>
                 </div>
 
-                <div class="border border-gray-800 p-5 bg-black/60 hover:border-cyan/50 hover:bg-cyan/5 transition-all duration-300 group">
+                <div class="glass glass-neutral border border-gray-800 p-5 bg-black/60 hover:border-cyan/50 hover:bg-cyan/5 transition-all duration-300 group">
                     <svg class="w-7 h-7 text-cyan mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
                     </svg>
@@ -652,7 +1162,7 @@
                     <p class="text-gray-500 text-xs" data-i18n="services.consult_p">Software architecture and tech stack decisions</p>
                 </div>
 
-                <div class="border border-gray-800 p-5 bg-black/60 hover:border-gray-500/50 hover:bg-white/5 transition-all duration-300 group col-span-2 md:col-span-1 lg:col-span-1">
+                <div class="glass glass-neutral border border-gray-800 p-5 bg-black/60 hover:border-gray-500/50 hover:bg-white/5 transition-all duration-300 group col-span-2 md:col-span-1 lg:col-span-1">
                     <svg class="w-7 h-7 text-gray-400 mb-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
                     </svg>
@@ -947,9 +1457,7 @@
     <section id="proyectos" class="py-12 md:py-20 relative">
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 font-mono">
-                <span class="text-magenta">{'<'}</span>
-                <span class="text-white" data-i18n="projects.title">Projects</span>
-                <span class="text-magenta">{' />'}</span>
+                <span class="text-magenta">&lt;</span><span class="text-white" data-i18n="projects.title">Projects</span><span class="text-magenta"> /&gt;</span>
             </h2>
 
             <!-- Filtros -->
@@ -984,7 +1492,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://rugbykp.com/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
                             <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" id="dots-rugby">
@@ -1027,7 +1535,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://lallamapizza.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
 
@@ -1129,7 +1637,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100 z-10">
                                 <a href="https://clublostroncos.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
 
@@ -1183,7 +1691,7 @@
                             </div>
                             <a href="https://millenium.cl/" target="_blank" rel="noopener noreferrer"
                                class="border-2 border-neon px-4 py-2 font-mono text-neon text-xs hover:bg-neon/20 transition-all">
-                                <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                             </a>
                         </div>
                     </div>
@@ -1194,7 +1702,7 @@
                 <!-- Landing 1: Millenium -->
                 <div class="project-card group relative" data-category="landing">
                     <div class="absolute inset-0 bg-gradient-to-r from-cyan to-neon opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur"></div>
-                    <div class="border-2 border-yellow p-6 bg-black relative h-full">
+                    <div class="glass border-2 border-yellow p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-yellow">[07]</span>
                             <span class="px-3 py-1 bg-yellow/20 text-yellow text-xs font-mono">🎨 LANDING</span>
@@ -1211,7 +1719,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://millenium.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
@@ -1231,7 +1739,7 @@
                 <!-- Landing 2: IAASAM -->
                 <div class="project-card group relative" data-category="landing">
                     <div class="absolute inset-0 bg-gradient-to-r from-magenta to-cyan opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur"></div>
-                    <div class="border-2 border-yellow p-6 bg-black relative h-full">
+                    <div class="glass border-2 border-yellow p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-yellow">[08]</span>
                             <span class="px-3 py-1 bg-yellow/20 text-yellow text-xs font-mono">🎨 LANDING</span>
@@ -1246,7 +1754,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://www.iaasam.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
@@ -1266,7 +1774,7 @@
                 <!-- Landing 3: Imadent -->
                 <div class="project-card group relative" data-category="landing">
                     <div class="absolute inset-0 bg-gradient-to-r from-yellow to-magenta opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur"></div>
-                    <div class="border-2 border-yellow p-6 bg-black relative h-full">
+                    <div class="glass border-2 border-yellow p-6 bg-black relative h-full">
                         <div class="flex justify-between items-start mb-4">
                             <span class="font-mono text-yellow">[09]</span>
                             <span class="px-3 py-1 bg-yellow/20 text-yellow text-xs font-mono">🎨 LANDING</span>
@@ -1281,7 +1789,7 @@
                             <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/80 transition-all duration-300 flex items-center justify-center opacity-0 group-hover/img:opacity-100">
                                 <a href="https://imadent.cl/" target="_blank" rel="noopener noreferrer"
                                    class="border-2 border-neon px-4 py-2 font-mono text-neon hover:bg-neon/20 transition-all">
-                                    <span data-i18n="projects.view_site">{'>'} VIEW_SITE</span>
+                                    <span data-i18n="projects.view_site">&gt; VIEW_SITE</span>
                                 </a>
                             </div>
                         </div>
@@ -1307,9 +1815,7 @@
     <section id="contacto" class="py-12 md:py-20 relative">
         <div class="container mx-auto px-4 md:px-6">
             <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 md:mb-12 font-mono">
-                <span class="text-neon">{'<'}</span>
-                <span class="text-white" data-i18n="contact.title">Contact</span>
-                <span class="text-neon">{' />'}</span>
+                <span class="text-neon">&lt;</span><span class="text-white" data-i18n="contact.title">Contact</span><span class="text-neon"> /&gt;</span>
             </h2>
 
             <div class="max-w-4xl mx-auto">
@@ -1324,30 +1830,30 @@
                     </div>
 
                     <div class="grid md:grid-cols-2 gap-6">
-                        <a href="mailto:eliascarrascoaguayo@gmail.com" class="border-2 border-cyan p-6 hover:bg-cyan/10 transition-all duration-300 group">
-                            <div class="font-mono text-cyan mb-2 group-hover:text-white">{'>'} EMAIL</div>
+                        <a href="mailto:eliascarrascoaguayo@gmail.com" class="glass border-2 border-cyan p-6 hover:bg-cyan/10 transition-all duration-300 group">
+                            <div class="font-mono text-cyan mb-2 group-hover:text-white">&gt; EMAIL</div>
                             <div class="text-gray-400 text-sm break-all">eliascarrascoaguayo@gmail.com</div>
                         </a>
 
-                        <a href="https://www.linkedin.com/in/sergio-el%C3%ADas-carrasco-aguayo-6b16a233a/" target="_blank" rel="noopener noreferrer" class="border-2 border-magenta p-6 hover:bg-magenta/10 transition-all duration-300 group">
-                            <div class="font-mono text-magenta mb-2 group-hover:text-white">{'>'} LINKEDIN</div>
+                        <a href="https://www.linkedin.com/in/sergio-el%C3%ADas-carrasco-aguayo-6b16a233a/" target="_blank" rel="noopener noreferrer" class="glass border-2 border-magenta p-6 hover:bg-magenta/10 transition-all duration-300 group">
+                            <div class="font-mono text-magenta mb-2 group-hover:text-white">&gt; LINKEDIN</div>
                             <div class="text-gray-400 text-sm" data-i18n="contact.linkedin">View professional profile</div>
                         </a>
 
-                        <a href="https://github.com/scarrascodevolver" target="_blank" rel="noopener noreferrer" class="border-2 border-yellow p-6 hover:bg-yellow/10 transition-all duration-300 group">
-                            <div class="font-mono text-yellow mb-2 group-hover:text-white">{'>'} GITHUB</div>
+                        <a href="https://github.com/scarrascodevolver" target="_blank" rel="noopener noreferrer" class="glass border-2 border-yellow p-6 hover:bg-yellow/10 transition-all duration-300 group">
+                            <div class="font-mono text-yellow mb-2 group-hover:text-white">&gt; GITHUB</div>
                             <div class="text-gray-400 text-sm" data-i18n="contact.github">View repositories</div>
                         </a>
 
-                        <div class="border-2 border-neon p-6">
-                            <div class="font-mono text-neon mb-2">{'>'} LOCATION</div>
+                        <div class="glass border-2 border-neon p-6">
+                            <div class="font-mono text-neon mb-2">&gt; LOCATION</div>
                             <div class="text-gray-400 text-sm" data-i18n="contact.location">A Coruña, Spain</div>
                         </div>
                     </div>
 
                     <div class="mt-8 md:mt-12 text-center">
                         <a data-i18n-href="contact.whatsapp_href" href="https://wa.me/34614065223?text=Hi%20El%C3%ADas%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener noreferrer" class="inline-block cyber-border px-6 md:px-12 py-3 md:py-4 font-mono text-sm md:text-base lg:text-xl hover:bg-neon/10 transition-all duration-300">
-                            <span data-i18n="contact.send">{'>'} SEND_MESSAGE()</span>
+                            <span data-i18n="contact.send">&gt; SEND_MESSAGE()</span>
                         </a>
                     </div>
                 </div>
@@ -1387,7 +1893,7 @@
             "nav.contact": { en: "Contact", es: "Contacto" },
             "nav.menu_aria": { en: "Open menu", es: "Abrir menú" },
             "nav.lang_aria": { en: "Language", es: "Idioma" },
-            "hero.const": { en: "<span class=\"text-neon\">const</span> developer = {'{'}", es: "<span class=\"text-neon\">const</span> desarrollador = {'{'}" },
+            "hero.const": { en: "<span class=\"text-neon\">const</span> developer = {", es: "<span class=\"text-neon\">const</span> desarrollador = {" },
             "hero.role": { en: "\"Full Stack Laravel Developer / DevOps\"", es: "\"Desarrollador Full Stack Laravel / DevOps\"" },
             "hero.location": { en: "\"A Coruña, Spain\"", es: "\"La Coruña, España\"" },
             "hero.btn_projects": { en: "View_Projects()", es: "Ver_Proyectos()" },
@@ -1426,7 +1932,7 @@
             "projects.filter_all": { en: "[ALL]", es: "[TODOS]" },
             "projects.filter_systems": { en: "[WEB_SYSTEMS]", es: "[SISTEMAS_WEB]" },
             "projects.filter_landing": { en: "[LANDING_PAGES]", es: "[LANDING_PAGES]" },
-            "projects.view_site": { en: "{'>'} VIEW_SITE", es: "{'>'} VER_SITIO" },
+            "projects.view_site": { en: "&gt; VIEW_SITE", es: "&gt; VER_SITIO" },
             "projects.badge_gov": { en: "🏛️ GOVERNMENT", es: "🏛️ GOBIERNO" },
             "projects.badge_ai": { en: "🤖 AI", es: "🤖 IA" },
             "projects.badge_system": { en: "🚀 SYSTEM", es: "🚀 SISTEMA" },
@@ -1467,7 +1973,7 @@
             "contact.github": { en: "View repositories", es: "Ver repositorios" },
             "contact.location": { en: "A Coruña, Spain", es: "La Coruña, España" },
             "contact.whatsapp_href": { en: "https://wa.me/34614065223?text=Hi%20El%C3%ADas%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project", es: "https://wa.me/34614065223?text=Hola%20Elías%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20conversar%20sobre%20un%20proyecto" },
-            "contact.send": { en: "{'>'} SEND_MESSAGE()", es: "{'>'} ENVIAR_MENSAJE()" }
+            "contact.send": { en: "&gt; SEND_MESSAGE()", es: "&gt; ENVIAR_MENSAJE()" }
         };
 
         (function () {
@@ -1798,5 +2304,84 @@
         });
     </script>
 
+
+    <!-- GLASS BETA: foco de luz que sigue al mouse, nav al hacer scroll, aparición suave -->
+    <script>
+        (function () {
+            if (!document.body.classList.contains('glass-beta')) return;
+
+            const PANELS = '.glass, .cyber-border';
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // 1) Foco de luz dentro del vidrio (solo con mouse)
+            if (finePointer) {
+                document.addEventListener('pointermove', function (e) {
+                    let el = e.target && e.target.closest ? e.target.closest(PANELS) : null;
+                    while (el) {
+                        const r = el.getBoundingClientRect();
+                        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                        el = el.parentElement ? el.parentElement.closest(PANELS) : null;
+                    }
+                }, { passive: true });
+            }
+
+            // 2) Nav más sólida al bajar + barra de progreso de lectura
+            const nav = document.querySelector('nav.fixed');
+            const bar = document.getElementById('scroll-progress');
+            let ticking = false;
+            function onScroll() {
+                ticking = false;
+                const y = window.scrollY || 0;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                if (nav) nav.classList.toggle('scrolled', y > 24);
+                if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+            }, { passive: true });
+            onScroll();
+
+            // 2b) Foto del hero: inclinación 3D muy leve siguiendo al mouse
+            const photo = document.querySelector('.photo-glass');
+            if (photo && finePointer && !reduceMotion) {
+                photo.addEventListener('pointermove', function (e) {
+                    const r = photo.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width - 0.5;
+                    const py = (e.clientY - r.top) / r.height - 0.5;
+                    photo.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+                    photo.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+                });
+                photo.addEventListener('pointerleave', function () {
+                    photo.style.setProperty('--ry', '0deg');
+                    photo.style.setProperty('--rx', '0deg');
+                });
+            }
+
+            // 3) Aparición suave al entrar en pantalla
+            if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+            const targets = Array.from(document.querySelectorAll(
+                'section:not(#inicio) .glass, section:not(#inicio) .cyber-border, section:not(#inicio) h2'
+            )).filter(function (el) {
+                return !(el.parentElement && el.parentElement.closest(PANELS));
+            });
+
+            const io = new IntersectionObserver(function (entries) {
+                let order = 0;
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    io.unobserve(entry.target);
+                    setTimeout(function () { entry.target.classList.add('in'); }, Math.min(order++, 5) * 80);
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+            targets.forEach(function (el) {
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        })();
+    </script>
 </body>
 </html>
